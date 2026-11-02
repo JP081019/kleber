@@ -10,8 +10,3 @@ export const site = {
 
 export const navigation = [["Clínica", "clinica"], ["Sobre", "sobre"], ["Como funciona", "atendimento"], ["Contato", "contato"]];
 export const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Olá, Kleber. Gostaria de agendar uma conversa sobre o atendimento.")}`;
-
-// Ponto de integração futuro; nenhuma ferramenta de rastreamento é carregada.
-export function trackContact() {
-  window.dispatchEvent(new CustomEvent("kleber:contact", { detail: { channel: "whatsapp", location: "contact" } }));
-}

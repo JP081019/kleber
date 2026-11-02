@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
+import WebAnalytics from "../components/WebAnalytics";
+import AnalyticsConsent from "../components/AnalyticsConsent";
 import "@fontsource/cal-sans/latin-400.css";
 import "@fontsource/andika/latin-400.css";
 import "@fontsource/marck-script/latin-400.css";
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt-BR"><body>{children}<Analytics /></body></html>;
+  return <html lang="pt-BR"><body>{children}<WebAnalytics /><AnalyticsConsent /></body></html>;
 }
