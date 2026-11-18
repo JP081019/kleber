@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import LegalPage from "@/components/LegalPage";
 
-export const metadata: Metadata = {
-  title: "Termos de Uso | Kleber Moreira",
-  description: "Finalidade e condições de uso do site institucional de Kleber Moreira.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/termos-de-uso",
+  "Termos de Uso | Kleber Moreira",
+  "Finalidade e condições de uso do site institucional de Kleber Moreira.",
+);
 
 export default function TermsOfUse() {
   return <LegalPage title="Termos de Uso">

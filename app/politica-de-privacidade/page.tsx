@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import LegalPage from "@/components/LegalPage";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Política de Privacidade | Kleber Moreira",
-  description: "Informações sobre dados, cookies, ferramentas de análise e canais para questões de privacidade no site de Kleber Moreira.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/politica-de-privacidade",
+  "Política de Privacidade | Kleber Moreira",
+  "Informações sobre dados, cookies, ferramentas de análise e canais para questões de privacidade no site de Kleber Moreira.",
+);
 
 export default function PrivacyPolicy() {
   return <LegalPage title="Política de Privacidade">

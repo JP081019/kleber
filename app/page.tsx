@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Header, Motion, Approaches, ContactAction } from "@/components/Experience";
 import { Brand } from "@/components/Brand";
 import { site, navigation } from "@/lib/site";
+import { homeStructuredData } from "@/lib/seo";
 
 function Icon({ name }: { name: string }) { return <i className={`bi bi-${name}`} aria-hidden="true" />; }
 function Photograph({ src, alt, className }: { src: string; alt: string; className: string }) {
@@ -18,6 +19,7 @@ const journey = [
 
 export default function Home() {
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} />
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <Header /><Motion />
     <main id="conteudo" tabIndex={-1}>

@@ -6,7 +6,8 @@
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "test:seo": "node scripts/verify-seo.mjs"
   },
   "dependencies": {
     "@fontsource/andika": "^5.2.0",

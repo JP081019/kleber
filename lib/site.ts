@@ -1,6 +1,7 @@
 // Inserir apenas dados reais aprovados pelo profissional.
 export const site = {
   name: "Kleber Moreira",
+  url: "https://www.psicanalistaklebermoreira.com.br",
   whatsapp: "5583994131568",
   whatsappLabel: "(83) 99413-1568",
   instagram: "https://www.instagram.com/kleber_moreira_terapeuta/",
