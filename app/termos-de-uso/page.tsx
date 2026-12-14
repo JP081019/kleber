@@ -5,7 +5,7 @@ import LegalPage from "@/components/LegalPage";
 export const metadata: Metadata = pageMetadata(
   "/termos-de-uso",
   "Termos de Uso | Kleber Moreira",
-  "Finalidade e condições de uso do site institucional de Kleber Moreira.",
+  "Confira a finalidade do site de Kleber Moreira, as condições de uso, os limites das informações publicadas e os canais oficiais de contato.",
 );
 
 export default function TermsOfUse() {

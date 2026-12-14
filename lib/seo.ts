@@ -3,7 +3,7 @@ import { site } from "./site";
 
 export function pageMetadata(path: string, title: string, description: string): Metadata {
   const url = new URL(path, site.url).href;
-  const image = new URL(site.assets.portrait, site.url).href;
+  const image = new URL(site.assets.socialImage, site.url).href;
 
   return {
     title,
@@ -55,7 +55,7 @@ export const homeStructuredData = {
       name: site.name,
       jobTitle: "Psicanalista",
       url: `${site.url}/#sobre`,
-      image: new URL(site.assets.portrait, site.url).href,
+      image: new URL(site.assets.socialImage, site.url).href,
       sameAs: [site.instagram, site.linktree],
     },
     {

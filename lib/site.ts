@@ -6,7 +6,7 @@ export const site = {
   whatsappLabel: "(83) 99413-1568",
   instagram: "https://www.instagram.com/kleber_moreira_terapeuta/",
   linktree: "https://linktr.ee/klebermoreirateo",
-  assets: { logo: "/brand/logo-kleber.jpeg", portrait: "/images/kleber/kleber-sobre.jpeg", online: "/images/kleber/kleber-online.jpeg", editorial: "/images/kleber/kleber-editorial.jpeg", jpcreative: "/brand/Identidade Minimalista JP Creative.png" },
+  assets: { logo: "/brand/logo-kleber-v1.webp", socialImage: "/images/kleber/kleber-sobre.jpeg", portrait: "/images/kleber/kleber-sobre-v1.webp", online: "/images/kleber/kleber-online-v1.webp", editorial: "/images/kleber/kleber-editorial-v1.webp", jpcreative: "/brand/jp-creative-v1.webp" },
 };
 
 export const navigation = [["Clínica", "clinica"], ["Sobre", "sobre"], ["Como funciona", "atendimento"], ["Contato", "contato"]];

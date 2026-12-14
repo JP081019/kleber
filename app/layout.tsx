@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   ...pageMetadata(
     "/",
     "Kleber Moreira | Psicanalista — Terapia Online para Adultos",
-    "Terapia de base psicanalítica para adultos com Kleber Moreira. Atendimento 100% on-line, com escuta, presença e atenção à singularidade de cada história.",
+    "Conheça o atendimento psicanalítico online para adultos com Kleber Moreira. Saiba como funcionam as sessões e agende uma conversa inicial.",
   ),
 };
 

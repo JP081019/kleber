@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = pageMetadata(
   "/politica-de-privacidade",
   "Política de Privacidade | Kleber Moreira",
-  "Informações sobre dados, cookies, ferramentas de análise e canais para questões de privacidade no site de Kleber Moreira.",
+  "Saiba como o site de Kleber Moreira trata dados e cookies, como gerenciar suas preferências e qual canal usar para dúvidas de privacidade.",
 );
 
 export default function PrivacyPolicy() {

@@ -36,3 +36,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--navy);outline-offse
 .legal-date{margin-top:20px;color:var(--olive)}
 .legal-footer{border-top:1px solid var(--rule);padding-bottom:72px}
 @media(max-width:700px){.legal-content{padding:40px 24px 75px}.legal-header .text-link{font-size:12px}}
+
+.legal-breadcrumb { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; margin-block-end: 1rem; font-size: .875rem; }
+.legal-breadcrumb a { text-decoration: underline; text-underline-offset: .16em; }
