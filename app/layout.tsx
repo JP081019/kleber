@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   ...pageMetadata(
     "/",
-    "Kleber Moreira | Psicanalista — Terapia Online para Adultos",
+    "Psicanalista online para adultos | Kleber Moreira",
     "Conheça o atendimento psicanalítico online para adultos com Kleber Moreira. Saiba como funcionam as sessões e agende uma conversa inicial.",
   ),
 };
