@@ -82,6 +82,10 @@ export default function AnalyticsConsent() {
   const [ready, setReady] = useState(false);
   const [choice, setChoice] = useState<Choice | null>(null);
   const [open, setOpen] = useState(false);
+  const [settings, setSettings] = useState(false);
+  const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
+  const settingsTitle = useRef<HTMLHeadingElement>(null);
+  const settingsButton = useRef<HTMLButtonElement>(null);
   const [storageNotice, setStorageNotice] = useState(false);
   const preferencesButton = useRef<HTMLButtonElement>(null);
   const rejectButton = useRef<HTMLButtonElement>(null);
@@ -102,6 +106,7 @@ export default function AnalyticsConsent() {
       restored = true;
       latestChoice.current = saved;
       setChoice(saved);
+      setSettings(false);
       setOpen(saved === null);
       setReady(true);
     }
@@ -183,6 +188,7 @@ export default function AnalyticsConsent() {
       setStorageNotice(true);
     }
     setChoice(next);
+    setSettings(false);
     setOpen(false);
     preferencesButton.current?.focus();
     if (wasCollecting && next === "rejected") window.location.reload();
@@ -199,6 +205,7 @@ export default function AnalyticsConsent() {
       aria-expanded={open}
       aria-controls={open ? "analytics-consent" : undefined}
       onClick={() => {
+        setSettings(false);
         setOpen(!open);
         if (!open) requestAnimationFrame(() => rejectButton.current?.focus());
       }}
@@ -211,16 +218,35 @@ export default function AnalyticsConsent() {
       aria-describedby="analytics-consent-description"
       role="region"
     >
-      <h2 id="analytics-consent-title">Sua privacidade</h2>
-      <p id="analytics-consent-description">Você permite cookies do Google Analytics para entender as visitas, a origem dos acessos e os dispositivos usados? A escolha é opcional e pode ser alterada em “Preferências de cookies”.</p>
-      <p>Não enviamos dados de contato nem mensagens ao Analytics. Sua escolha fica salva neste navegador por até 180 dias.</p>
-      <p>A análise agregada da Vercel é independente desta escolha e não usa cookies analíticos. Consulte a <a href="/politica-de-privacidade">Política de Privacidade</a>.</p>
-      <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener noreferrer">Como o Google usa esses dados</a>
-      <div className={styles.actions}>
-        <button ref={rejectButton} type="button" onClick={() => saveChoice("rejected")}>Rejeitar</button>
-        <button type="button" onClick={() => saveChoice("accepted")}>Aceitar</button>
-      </div>
-      {choice ? <p className={styles.current}>Escolha atual: {choice === "accepted" ? "cookies analíticos aceitos" : "cookies analíticos rejeitados"}.</p> : null}
+      <h2 id="analytics-consent-title" ref={settingsTitle} tabIndex={-1}>{settings ? "Escolher cookies" : "Ei, que tal um cookie? 🍪"}</h2>
+      {settings ? <>
+        <p id="analytics-consent-description">Os cookies essenciais ficam sempre ativos. Os cookies do Google Analytics são opcionais.</p>
+        <ul className={styles.categories}>
+          <li><strong>Essenciais</strong><span>Sempre ativos</span></li>
+          <li><label><input type="checkbox" checked={analyticsEnabled} onChange={(event) => setAnalyticsEnabled(event.currentTarget.checked)} /> Permitir cookies de análise</label></li>
+        </ul>
+        <p>Não enviamos dados de contato nem mensagens ao Google Analytics. Sua escolha fica salva neste navegador por até 180 dias. A análise agregada da Vercel é independente e não usa cookies analíticos.</p>
+        <a href="/politica-de-privacidade">Política de Privacidade</a>
+        <div className={styles.actions}>
+          <button type="button" onClick={() => {
+            setSettings(false);
+            requestAnimationFrame(() => settingsButton.current?.focus());
+          }}>Voltar</button>
+          <button type="button" onClick={() => saveChoice("rejected")}>Apenas os essenciais</button>
+          <button type="button" onClick={() => saveChoice(analyticsEnabled ? "accepted" : "rejected")}>Salvar preferências</button>
+        </div>
+      </> : <>
+        <p id="analytics-consent-description">Não são os de chocolate, mas ajudam bastante! Usamos cookies para fazer o site funcionar direitinho, lembrar suas preferências e entender o que você mais gosta por aqui. Você decide quais quer permitir. Saiba mais na nossa <a href="/politica-de-privacidade">Política de Privacidade</a>.</p>
+        <div className={styles.actions}>
+          <button type="button" onClick={() => saveChoice("accepted")}>Aceitar e continuar</button>
+          <button ref={rejectButton} type="button" onClick={() => saveChoice("rejected")}>Apenas os essenciais</button>
+          <button ref={settingsButton} type="button" onClick={() => {
+            setAnalyticsEnabled(choice === "accepted");
+            setSettings(true);
+            requestAnimationFrame(() => settingsTitle.current?.focus());
+          }}>Escolher cookies</button>
+        </div>
+      </>}
     </section> : null}
     {storageNotice ? <p role="status" className={styles.notice}>Não foi possível salvar sua escolha. Ela vale apenas nesta página.</p> : null}
   </>;
